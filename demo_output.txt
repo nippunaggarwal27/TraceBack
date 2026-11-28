@@ -1,0 +1,16 @@
+Ranked results:
+[(100, '2'), (95, '3'), (75, '4'), (64, '5')]
+Average: 62.333333333333336
+
+TYPE
+lost            # 1
+found           ###### 6
+
+STATUS
+open            ####### 7
+
+CATEGORY
+wallet          ###### 6
+bottle          # 1
+
+CLAIMS
