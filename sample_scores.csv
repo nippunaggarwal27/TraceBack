@@ -1,7 +1,0 @@
-id,category,color,location,description,score,accepted
-2,wallet,black,library,black leather wallet,100,True
-3,wallet,black,library,black wallet,95,True
-4,wallet,black,cafeteria,black wallet,75,True
-5,wallet,brown,library,brown wallet,64,True
-6,wallet,brown,hostel,brown pouch,40,False
-7,bottle,black,library,black bottle,0,False
