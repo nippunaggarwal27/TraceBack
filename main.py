@@ -123,11 +123,19 @@ class TraceBack:
         self.storage.save('users.csv', USER_FIELDS, self.users)
 
     def login(self, username, password):
-        for row in self.users:
-            if row['username'] == username.strip().lower() and hmac.compare_digest(row['digest'], password_hash(password, row['salt'])):
-                self.user = row['username']
-                return True
-        return False
+    username = username.strip().lower()
+    index = 0
+
+    while index < len(self.users):
+        row = self.users[index]
+        if row['username'] == username and hmac.compare_digest(
+            row['digest'], password_hash(password, row['salt'])
+        ):
+            self.user = row['username']
+            return True
+        index += 1
+
+    return False
 
     def require_user(self):
         if not self.user:
