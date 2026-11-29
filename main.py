@@ -123,8 +123,8 @@ class TraceBack:
         self.storage.save('users.csv', USER_FIELDS, self.users)
 
     def login(self, username, password):
-    username = username.strip().lower()
-    index = 0
+        username = username.strip().lower()
+        index = 0
 
     while index < len(self.users):
         row = self.users[index]
