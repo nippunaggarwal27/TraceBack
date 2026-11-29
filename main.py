@@ -81,7 +81,7 @@ class MatchingEngine:
             return 0
         lost_words = set(lost.description.lower().split())
         found_words = set(found.description.lower().split())
-        return 40 + 25 * (lost.color == found.color) + 20 * (lost.location == found.location) + (round(15 * len(lost_words & found_words) / len(lost_words | found_words)) if lost_words | found_words else 0)
+        return 40 + 25 * (lost.color.strip() == found.color.strip()) + 20 * (lost.location.strip() == found.location.strip()) + (round(15 * len(lost_words & found_words) / len(lost_words | found_words)) if lost_words | found_words else 0)
 
     def rank(self, lost, items):
         results = [(self.score(lost, x), x) for x in items if isinstance(x, FoundItem) and x.status == 'open']
