@@ -8,6 +8,8 @@ from getpass import getpass
 from collections import Counter
 ROOT = Path(__file__).resolve().parent
 FIELDS = ['id', 'type', 'category', 'color', 'location', 'description', 'owner', 'created', 'status']
+DATA_DIR = ROOT / 'data' 
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 def now():
     return datetime.now().isoformat(timespec='seconds')
@@ -21,7 +23,7 @@ def required_input(label):
 
 class StorageManager:
 
-    def __init__(self, root=ROOT):
+    def __init__(self, root=DATA_DIR):
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
 
@@ -81,7 +83,7 @@ class MatchingEngine:
             return 0
         lost_words = set(lost.description.lower().split())
         found_words = set(found.description.lower().split())
-        return 40 + 25 * (lost.color.strip() == found.color.strip()) + 20 * (lost.location.strip() == found.location.strip()) + (round(15 * len(lost_words & found_words) / len(lost_words | found_words)) if lost_words | found_words else 0)
+        return 40 + 25 * (lost.color == found.color) + 20 * (lost.location == found.location) + (round(15 * len(lost_words & found_words) / len(lost_words | found_words)) if lost_words | found_words else 0)
 
     def rank(self, lost, items):
         results = [(self.score(lost, x), x) for x in items if isinstance(x, FoundItem) and x.status == 'open']
@@ -123,19 +125,11 @@ class TraceBack:
         self.storage.save('users.csv', USER_FIELDS, self.users)
 
     def login(self, username, password):
-        username = username.strip().lower()
-        index = 0
-
-    while index < len(self.users):
-        row = self.users[index]
-        if row['username'] == username and hmac.compare_digest(
-            row['digest'], password_hash(password, row['salt'])
-        ):
-            self.user = row['username']
-            return True
-        index += 1
-
-    return False
+        for row in self.users:
+            if row['username'] == username.strip().lower() and hmac.compare_digest(row['digest'], password_hash(password, row['salt'])):
+                self.user = row['username']
+                return True
+        return False
 
     def require_user(self):
         if not self.user:
