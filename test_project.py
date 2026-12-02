@@ -102,7 +102,24 @@ class Tests(unittest.TestCase):
     def test_dashboard(self):
         dashboard = self.app.dashboard()
         self.assertEqual(dashboard["type"]["lost"], 1)
+    
+    def test_auth_check(self):
+        self.assertTrue(self.app.login("student", "DemoPass123"))
+        self.assertFalse(self.app.login("student", "wrong"))
 
+    def test_register_lost(self):
+        item = self.app.register("lost", "keys", "silver", "lab", "keys")
+        self.assertEqual(item.type, "lost")
+
+    def test_no_match_score(self):
+        self.found.category = "bottle"
+        self.assertEqual(MatchingEngine.score(self.lost, self.found), 0)
+
+    def test_reload_items(self):
+        reloaded = TraceBack(StorageManager(self.temp.name))
+        self.assertEqual(len(reloaded.items), 2)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+                                                                                            
